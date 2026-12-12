@@ -3,9 +3,9 @@ const history = document.getElementById('history');
 const calc = document.querySelector('.calc');
 const symbols = { '/': '÷', '*': '×', '-': '−', '+': '+' };
 
-let current = '0';      // number being typed
-let previous = null;    // stored first number (string)
-let operator = null;    // pending operator
+let current = '0'; 
+let previous = null;   
+let operator = null;    
 let justEvaluated = false;
 
 function render() {
@@ -23,7 +23,7 @@ function compute(a, b, op) {
 
 function format(n) {
   if (n === null) return null;
-  return String(parseFloat(n.toPrecision(12)));   // avoids 0.1 + 0.2 issues
+  return String(parseFloat(n.toPrecision(12)));  
 }
 
 function error(msg) {
