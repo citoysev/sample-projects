@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalcPop</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mnt_user-data_outputs_calculator_style.css">
+</head>
+<body>
+<main class="calc">
+  <div class="screen">
+    <div id="history" aria-live="off"></div>
+    <output id="display" aria-live="polite">0</output>
+  </div>
+  <div class="keys">
+    <button class="fn" data-action="clear">AC</button>
+    <button class="fn" data-action="back">DEL</button>
+    <button class="fn" data-action="percent">%</button>
+    <button class="op" data-op="/">÷</button>
+    <button data-num="7">7</button><button data-num="8">8</button><button data-num="9">9</button>
+    <button class="op" data-op="*">×</button>
+    <button data-num="4">4</button><button data-num="5">5</button><button data-num="6">6</button>
+    <button class="op" data-op="-">−</button>
+    <button data-num="1">1</button><button data-num="2">2</button><button data-num="3">3</button>
+    <button class="op" data-op="+">+</button>
+    <button class="zero" data-num="0">0</button>
+    <button data-action="dot">.</button>
+    <button class="eq" data-action="equals">=</button>
+  </div>
+  <p class="hint">Keyboard works: numbers, + − * /, Enter, Backspace, Esc</p>
+</main>
+<script src="mnt_user-data_outputs_calculator_script.js"></script>
+</body>
+</html>
