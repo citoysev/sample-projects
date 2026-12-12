@@ -1,5 +1,3 @@
-// Header state, scroll progress, nav highlight, mobile menu, skill filters, bars and reveals.
-
 const header = document.getElementById('siteHeader');
 const progress = document.getElementById('scrollProgress');
 const edBg = document.getElementById('edBg');
@@ -8,7 +6,6 @@ const menuToggle = document.getElementById('menuToggle');
 const sections = [...document.querySelectorAll('main section[id]')];
 const links = [...document.querySelectorAll('.nav-link')];
 
-/* ---------- scroll state ---------- */
 function onScroll() {
   const y = window.scrollY;
   header.classList.toggle('scrolled', y > 12);
@@ -16,7 +13,6 @@ function onScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
 
-  // Mark the section that is currently in view.
   let current = '';
   for (const section of sections) {
     if (section.offsetTop - 120 <= y) current = section.id;
@@ -25,13 +21,11 @@ function onScroll() {
     a.classList.toggle('is-active', a.getAttribute('href') === `#${current}`);
   });
 
-  // Editorial background drifts slower than the page.
   if (edBg) edBg.style.setProperty('--sy', `${(-y * 0.07).toFixed(1)}px`);
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* ---------- mobile menu ---------- */
 if (menuToggle) {
   menuToggle.addEventListener('click', () => {
     const open = navLinks.classList.toggle('open');
@@ -54,7 +48,6 @@ if (menuToggle) {
   });
 }
 
-/* ---------- skill filters ---------- */
 const filterBar = document.getElementById('skillFilters');
 const skillCards = [...document.querySelectorAll('.skill-card')];
 const emptyNote = document.getElementById('filterEmpty');
@@ -93,14 +86,12 @@ if (filterBar) {
   });
 }
 
-/* ---------- reveal on scroll ---------- */
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-visible');
 
-      // Fill the skill bars inside a newly visible card.
       fillBars(entry.target);
 
       revealObserver.unobserve(entry.target);
@@ -111,11 +102,9 @@ const revealObserver = new IntersectionObserver(
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-/* ---------- interactive layer ---------- */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-/* soft glow that follows the pointer */
 const glow = document.getElementById('cursorGlow');
 if (glow && finePointer && !reduceMotion) {
   let targetX = window.innerWidth / 2;
@@ -148,7 +137,6 @@ if (glow && finePointer && !reduceMotion) {
   document.addEventListener('pointerleave', () => glow.classList.remove('is-on'));
 }
 
-/* shapes move a little when the pointer moves over the hero */
 const shapeField = document.getElementById('shapeField');
 const heroVisual = shapeField ? shapeField.parentElement : null;
 if (shapeField && heroVisual && finePointer && !reduceMotion) {
@@ -166,7 +154,6 @@ if (shapeField && heroVisual && finePointer && !reduceMotion) {
   });
 }
 
-/* soft 3D tilt on cards */
 if (finePointer && !reduceMotion) {
   const tiltTargets = document.querySelectorAll(
     '.photo-frame, .skill-card, .phil-card, .project-card, .contact-card'
@@ -191,7 +178,6 @@ if (finePointer && !reduceMotion) {
   });
 }
 
-/* shape ticker: runs always, speeds up while the page scrolls */
 const ticker = document.getElementById('ticker');
 const tickerTrack = document.getElementById('tickerTrack');
 if (tickerTrack && !reduceMotion) {
@@ -227,7 +213,6 @@ if (tickerTrack && !reduceMotion) {
   requestAnimationFrame(tickerFrame);
 }
 
-/* small shapes burst out of a button on click */
 if (!reduceMotion) {
   const burstShapes = ['b-dot', 'b-ring', 'b-tri', 'b-spark'];
 
